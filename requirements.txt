@@ -1,0 +1,4 @@
+# Core agent: Python 3.10+ standard library only.
+# Future AGI evaluation SDK (local checks need no API key; hosted/Turing
+# evaluations need FI_API_KEY + FI_SECRET_KEY). Optional but recommended:
+agent-learning-kit==0.3.8

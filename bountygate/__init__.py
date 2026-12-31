@@ -1,0 +1,1 @@
+"""BountyGate Agent package."""

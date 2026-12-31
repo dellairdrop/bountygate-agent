@@ -1,0 +1,22 @@
+# Secrets — never commit real keys
+.env
+.env.*
+!.env.example
+
+# Local run state: checkpoints, traces, databases (may contain test data)
+.bountygate_state/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (not used by the core agent; excluded defensively)
+node_modules/
+
+# OS / editor noise
+.DS_Store
