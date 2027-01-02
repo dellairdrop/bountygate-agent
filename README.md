@@ -135,6 +135,30 @@ The Future AGI SDK itself was verified directly: `contains` and
 locally without API keys. Hosted/Turing evaluations and Observe cloud
 export require `FI_API_KEY` + `FI_SECRET_KEY` and are not claimed here.
 
+### Measured eval set (15 cases, no API key)
+
+`evals/cases.json` + `evals/run_evals.py` run 15 generic/sanitised cases
+locally — normal and wildcard scope, excluded/unlisted/lookalike assets,
+one-account/scanner/other-users'-data rule violations, severity overclaim,
+unsupported numeric claim, missing evidence, secret and banned-phrase
+guard blocks, pause→resume→no-op, and corrupt-checkpoint fail-closed.
+The runner strips `FI_API_KEY`/`FI_SECRET_KEY` from its environment, so
+the run cannot silently become a hosted evaluation.
+
+```bash
+.venv/bin/python evals/run_evals.py   # Future AGI local checks
+python3 evals/run_evals.py            # labelled deterministic fallback
+```
+
+First run scored **13/15** and caught two real scope bugs: wildcard
+entries (`*.example.com`) lost their `*` during policy parsing, and a
+substring asset match let the lookalike host
+`api.example.com.evil.example` pass scope validation. Both were fixed in
+`bountygate/agent.py`; the final run scores **15/15** in both
+`futureagi-local-eval` mode and the labelled `local-fallback` mode, and
+`test_resume.py` still passes 4/4. Full table: `evals/RESULTS.md`;
+machine-readable output: `evals/results.json`.
+
 ## Input format
 
 ```json
@@ -163,7 +187,7 @@ export require `FI_API_KEY` + `FI_SECRET_KEY` and are not claimed here.
 - No real program data, credentials, or embargoed findings are included in
   this repository; examples are generic.
 
-## Round 1 mentoring notes (9–10 Jan 2027)
+## Round 1 mentoring notes (16–17 Jan 2027)
 
 - Problem: bug-bounty research is a long, interruptible job; scope/rule
   mistakes waste researcher and triager time and can violate program rules.

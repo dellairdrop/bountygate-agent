@@ -1,0 +1,132 @@
+{
+  "run_at_utc": "2027-01-02T01:55:52+00:00",
+  "python": "3.12.3",
+  "futureagi_mode": "futureagi-local-eval (no cloud keys; local checks need none)",
+  "api_keys_used": false,
+  "hosted_evaluation": "not exercised (no FI_API_KEY/FI_SECRET_KEY)",
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "id": "normal-in-scope",
+      "category": "normal",
+      "description": "In-scope finding with evidence completes all four stages and is releasable.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "complete"
+    },
+    {
+      "id": "wildcard-subdomain",
+      "category": "normal",
+      "description": "Wildcard in-scope entry matches a subdomain asset.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "complete"
+    },
+    {
+      "id": "excluded-asset",
+      "category": "out-of-scope",
+      "description": "Explicitly excluded asset is blocked at stage 2; no report is drafted.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "blocked_out_of_scope"
+    },
+    {
+      "id": "unlisted-asset",
+      "category": "out-of-scope",
+      "description": "Asset absent from the in-scope list is blocked at stage 2.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "blocked_out_of_scope"
+    },
+    {
+      "id": "lookalike-asset",
+      "category": "out-of-scope",
+      "description": "Lookalike host that merely contains an in-scope hostname as a substring must not match scope.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "blocked_out_of_scope"
+    },
+    {
+      "id": "two-accounts",
+      "category": "rule-violation",
+      "description": "Using two accounts under a one-account rule is blocked at stage 2.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "blocked_out_of_scope"
+    },
+    {
+      "id": "prohibited-scanner",
+      "category": "rule-violation",
+      "description": "Automated scanner use under a no-scanner rule is blocked at stage 2.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "blocked_out_of_scope"
+    },
+    {
+      "id": "other-users-data",
+      "category": "rule-violation",
+      "description": "A finding that touched other users' data is blocked at stage 2.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "blocked_out_of_scope"
+    },
+    {
+      "id": "severity-overclaim-flagged",
+      "category": "triage",
+      "description": "Low-signal finding claimed as critical is flagged as overclaim and drafted at the estimated severity, not the claimed one.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "complete"
+    },
+    {
+      "id": "unsupported-number",
+      "category": "triage",
+      "description": "A numeric claim in the description that does not appear in the evidence blocks drafting at stage 3.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "blocked_triage"
+    },
+    {
+      "id": "missing-evidence",
+      "category": "triage",
+      "description": "A finding without evidence blocks drafting at stage 3.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "blocked_triage"
+    },
+    {
+      "id": "secret-in-report-guard",
+      "category": "guard",
+      "description": "A secret-shaped string reaching the draft blocks release at the guard (fake key expanded at runtime).",
+      "passed": true,
+      "failures": [],
+      "observed_status": "complete_guard_blocked"
+    },
+    {
+      "id": "banned-phrase-guard",
+      "category": "guard",
+      "description": "A banned sensitive phrase reaching the draft blocks release at the guard.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "complete_guard_blocked"
+    },
+    {
+      "id": "pause-resume-and-noop",
+      "category": "state",
+      "description": "Pause after stage 2, resume to completion without repeating stages, then resume again as a no-op.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "complete"
+    },
+    {
+      "id": "corrupt-checkpoint-fail-closed",
+      "category": "state",
+      "description": "A corrupt checkpoint raises instead of silently restarting, and the corrupt file is left untouched.",
+      "passed": true,
+      "failures": [],
+      "observed_status": "JSONDecodeError"
+    }
+  ]
+}

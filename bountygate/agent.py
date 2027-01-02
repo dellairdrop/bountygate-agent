@@ -78,7 +78,8 @@ def stage1_rules_extraction(inp: dict) -> dict:
     sections = {"in_scope": [], "out_of_scope": [], "rules": []}
     current = None
     for raw in policy.splitlines():
-        line = raw.strip(" -*#\t")
+        # Keep "*" so wildcard scope entries (*.example.com) survive parsing.
+        line = raw.strip(" -#\t")
         low = line.lower()
         if re.search(r"out.of.scope|excluded|exclusions|not in scope", low):
             current = "out_of_scope"; continue
@@ -127,12 +128,14 @@ def stage1_rules_extraction(inp: dict) -> dict:
 # ------------------------------------------------------------- stage 2 --
 def _asset_matches(asset: str, patterns: list[str]) -> str | None:
     asset = asset.lower().strip()
-    host = re.sub(r"^https?://", "", asset).split("/")[0]
+    host = re.sub(r"^https?://", "", asset).split("/")[0].split(":")[0]
     for pat in patterns:
         if pat.startswith("*."):
             if host == pat[2:] or host.endswith(pat[1:]):
                 return pat
-        elif host == pat or host.endswith("." + pat) or pat in asset:
+        # Exact host or a true subdomain only. A substring test would let
+        # lookalikes such as api.example.com.evil.example match scope.
+        elif host == pat or host.endswith("." + pat):
             return pat
     return None
 
